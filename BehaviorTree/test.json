@@ -1,34 +1,41 @@
 {
-  "name": "Comportement Racine",
+  "name": "Root Behavior",
   "type": "Selector",
   "children": [
     {
-      "name": "Tenter d'ouvrir la porte",
+      "name": "Try to open door",
       "type": "Sequence",
       "children": [
         {
-          "name": "Vérifier Clé",
+          "name": "Check Key",
           "type": "Condition",
-          "actionName": "hasKey"
+          "conditionName": "hasKey"
         },
         {
-          "name": "Déverrouiller et Ouvrir",
+          "name": "Unlock and Open",
           "type": "Action",
           "actionName": "openDoor"
         }
       ]
     },
     {
-      "name": "Porte Bloquée",
-      "type": "Inverter",
-      "child": {
-        "name": "Est-ce défonçable ?",
-        "type": "Condition",
-        "actionName": "canBreakDoor"
-      }
+      "name": "Try to break door",
+      "type": "Sequence",
+      "children": [
+        {
+          "name": "Check if breakable",
+          "type": "Condition",
+          "conditionName": "canBreakDoor"
+        },
+        {
+          "name": "Break the door",
+          "type": "Action",
+          "actionName": "breakDoor"
+        }
+      ]
     },
     {
-      "name": "Action de secours : Frapper à la porte",
+      "name": "Fallback: Knock on door",
       "type": "Action",
       "actionName": "knockDoor"
     }
