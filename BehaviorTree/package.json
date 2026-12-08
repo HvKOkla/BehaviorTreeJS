@@ -4,8 +4,10 @@
   "description": "Lightweight Behavior Tree engine in JavaScript with real-time visualization.",
   "type": "module",
   "main": "BehaviorTree.js",
-  "scripts": {
-    "start": "node server.mjs",
+    "scripts": {
+  "start": "node demo/server.mjs",
+  "test": "node demo/main.js"
+}
     "test": "node main.js"
   },
   "keywords": ["behavior-tree", "ai", "game-ai", "javascript"],
